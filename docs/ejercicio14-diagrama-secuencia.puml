@@ -1,0 +1,15 @@
+@startuml Ejercicio14-DiagramaSecuencia
+
+actor Usuario
+participant Sistema
+participant Controlador
+database "Base de Datos" as BD
+
+Usuario -> Sistema : Solicita informacion del estudiante (carne)
+Sistema -> Controlador : consultarEstudiante(carne)
+Controlador -> BD : SELECT * FROM estudiante WHERE carne = ?
+BD --> Controlador : datos del estudiante
+Controlador --> Sistema : objeto Estudiante
+Sistema --> Usuario : muestra informacion del estudiante
+
+@enduml

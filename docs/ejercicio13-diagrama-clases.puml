@@ -1,0 +1,33 @@
+@startuml Ejercicio13-DiagramaClases
+
+class Persona {
+    -String nombre
+    -String dpi
+    +getNombre(): String
+    +getDpi(): String
+    +mostrarInformacion(): void
+}
+
+class Estudiante {
+    -String carne
+    -double promedio
+    +getCarne(): String
+    +getPromedio(): double
+    +inscribirCurso(Curso): void
+}
+
+class Curso {
+    -String codigo
+    -String nombreCurso
+    -int creditos
+    +getCodigo(): String
+    +getNombreCurso():  String
+}
+
+' Herencia: triangulo hueco apuntando a la clase padre
+Persona <|-- Estudiante
+
+' Asociacion: un estudiante se inscribe en 0 o muchos cursos
+Estudiante "1" --> "0..*" Curso : se inscribe en
+
+@enduml
